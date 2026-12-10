@@ -20,7 +20,6 @@ public class Robot extends TimedRobot {
   private final SendableChooser<String> m_chooser = new SendableChooser<>();
   
   private Controller controller;
-  private Controller controller2;
 
 
   /**
@@ -31,8 +30,6 @@ public class Robot extends TimedRobot {
     m_chooser.setDefaultOption("Default Auto", kDefaultAuto);
     m_chooser.addOption("My Auto", kCustomAuto);
     SmartDashboard.putData("Auto choices", m_chooser);
-    controller  = new Controller("controller 1");
-    controller2 = new Controller("controller 2");
   }
 
   /**
@@ -74,7 +71,6 @@ public class Robot extends TimedRobot {
         // Put default auto code here
         break;
     }
-    controller2.printer("auto");
   }
 
   /** This function is called once when teleop is enabled. */
@@ -84,7 +80,6 @@ public class Robot extends TimedRobot {
   /** This function is called periodically during operator control. */
   @Override
   public void teleopPeriodic() {
-      controller2.printer("teleop");
   }
 
   /** This function is called once when the robot is disabled. */
